@@ -895,8 +895,8 @@ WHERE p.is_ms_shipped = 0 AND s.name = '{parameter.Schema}';
             else
             {
                 var dbType = field.GetDataType().GetDbType();
-                var length = field.Length;
-                var precision = field.Precision;
+                var length = field.DbLength;
+                var precision = field.DbPrecision;
                 var notFixedLength = options.NotFixedLength || field.HasDbFeature(SixnetFieldDbFeature.NotFixedLength);
                 static int getCharLength(int flength, int defLength) => flength < 1 ? defLength : flength;
                 switch (dbType)
@@ -998,12 +998,12 @@ WHERE p.is_ms_shipped = 0 AND s.name = '{parameter.Schema}';
             {
                 return string.Empty;
             }
-            var startValue = field.StartValue;
+            var startValue = field.DbStartValue;
             if (startValue == 0)
             {
                 startValue = 1;
             }
-            var incrementValue = field.IncrementValue;
+            var incrementValue = field.DbIncrementValue;
             if (incrementValue == 0)
             {
                 incrementValue = 1;
