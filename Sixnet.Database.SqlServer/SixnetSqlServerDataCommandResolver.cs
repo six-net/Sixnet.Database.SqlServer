@@ -537,7 +537,7 @@ WHERE t.is_ms_shipped = 0 AND s.name = '{schema}';
             foreach (var field in fields)
             {
                 var dataFieldName = FormatObjectName(SixnetDatabaseObjectName.Create(field.GetFieldName(DatabaseType), SixnetDatabaseObjectType.Column));
-                scripts.Add($"IF NOT EXISTS (SELECT 1 FROM sys.columns WHERE [object_id]=OBJECT_ID('{formattedTableName}') AND [name]='{dataFieldName.Name}') BEGIN ALTER TABLE {formattedTableName} ADD {WrapObjectName(dataFieldName).Name}{GetFieldDefinition(field, command.MigrationInfo)}; END ");
+                scripts.Add($"IF NOT EXISTS (SELECT 1 FROM sys.columns WHERE [object_id]=OBJECT_ID('{formattedTableName}') AND [name]='{dataFieldName.Name}') BEGIN ALTER TABLE {formattedTableName} ADD {WrapObjectName(dataFieldName).Name}{GetFieldDefinition(table, field, command.MigrationInfo)}; END ");
             }
             return new SixnetDatabaseScriptInfo()
             {
@@ -568,7 +568,7 @@ WHERE t.is_ms_shipped = 0 AND s.name = '{schema}';
                 var nowFormatedFieldName = FormatObjectName(SixnetDatabaseObjectName.Create(nowFieldName, SixnetDatabaseObjectType.Column));
 
                 var newFieldName = FormatObjectName(SixnetDatabaseObjectName.Create(field.GetFieldName(DatabaseType), SixnetDatabaseObjectType.Column));
-                scripts.Add($"IF EXISTS (SELECT 1 FROM sys.columns WHERE [object_id]=OBJECT_ID('{formattedTableName}') AND [name]='{nowFormatedFieldName}') BEGIN ALTER TABLE {formattedTableName} ALTER COLUMN {WrapObjectName(nowFormatedFieldName)}{GetFieldDefinition(field, command.MigrationInfo)}; END ");
+                scripts.Add($"IF EXISTS (SELECT 1 FROM sys.columns WHERE [object_id]=OBJECT_ID('{formattedTableName}') AND [name]='{nowFormatedFieldName}') BEGIN ALTER TABLE {formattedTableName} ALTER COLUMN {WrapObjectName(nowFormatedFieldName)}{GetFieldDefinition(table, field, command.MigrationInfo)}; END ");
                 if (!string.Equals(nowFormatedFieldName.Name, newFieldName.Name, StringComparison.OrdinalIgnoreCase))
                 {
                     scripts.Add($"IF EXISTS (SELECT 1 FROM sys.columns WHERE [object_id]=OBJECT_ID('{formattedTableName}') AND [name]='{nowFormatedFieldName}') BEGIN EXEC sp_rename '{formattedTableName}.{nowFormatedFieldName}', {WrapObjectName(newFieldName)}, 'COLUMN'; END ");
