@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
+using Sixnet.Development.Data;
 using Sixnet.Development.Data.Database;
 
 namespace Sixnet.Database.SqlServer
@@ -7,8 +8,13 @@ namespace Sixnet.Database.SqlServer
     /// <summary>
     /// SqlServer bulk insert options
     /// </summary>
-    public class SqlServerBulkInsertOptions : IBulkInsertionOptions
+    public class SixnetSqlServerBulkInsertOptions : ISixnetBulkInsertionOptions
     {
+        /// <summary>
+        /// Gets or sets the data operation options.
+        /// </summary>
+        public SixnetDataOperationOptions DataOperationOptions { get; set; }
+
         /// <summary>
         //  Returns a collection of System.Data.SqlClient.SqlBulkCopyColumnMapping items.
         //  Column mappings define the relationships between columns in the data source and
@@ -33,5 +39,10 @@ namespace Sixnet.Database.SqlServer
         /// Default is false
         /// </summary>
         public bool UseTransaction { get; set; }
+
+        /// <summary>
+        /// Gets or sets the bulk copy options
+        /// </summary>
+        public SqlBulkCopyOptions BulkCopyOptions { get; set; } = SqlBulkCopyOptions.Default;
     }
 }
