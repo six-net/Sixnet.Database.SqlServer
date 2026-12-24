@@ -188,7 +188,7 @@ namespace Sixnet.Database.SqlServer
                 }
             }
 
-            SixnetDirectThrower.ThrowNotSupportIf(autoIncrementField != null && splitField != null, $"Not support auto increment field for split table:{entityType.Name}");
+            SixnetThrower.ThrowNotSupportIf(autoIncrementField != null && splitField != null, $"Not support auto increment field for split table:{entityType.Name}");
 
             if (splitField != null)
             {
@@ -196,8 +196,8 @@ namespace Sixnet.Database.SqlServer
             }
             var tableNames = await dataCommandExecutionContext.GetTableNamesAsync().ConfigureAwait(false);
 
-            SixnetDirectThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
-            SixnetDirectThrower.ThrowInvalidOperationIf(tableNames.Count > 1 && autoIncrementField != null, $"Not support auto increment field for multiple tables");
+            SixnetThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
+            SixnetThrower.ThrowInvalidOperationIf(tableNames.Count > 1 && autoIncrementField != null, $"Not support auto increment field for multiple tables");
 
             var statementBuilder = new StringBuilder();
             var incrScripts = new List<string>();
@@ -253,7 +253,7 @@ namespace Sixnet.Database.SqlServer
             var entityType = dataCommandExecutionContext.Command.GetEntityType();
 
             var tableNames = await dataCommandExecutionContext.GetTableNamesAsync(command).ConfigureAwait(false);
-            SixnetDirectThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
+            SixnetThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
 
             var tablePetName = command.Queryable == null ? context.GetNewTablePetName() : context.GetDefaultTablePetName(command.Queryable);
             var newValues = command.FieldsAssignment.NewValues;
@@ -264,7 +264,7 @@ namespace Sixnet.Database.SqlServer
                 var propertyName = newValueItem.Key;
                 var updateField = SixnetDataManager.GetField(dataCommandExecutionContext.Server.DatabaseType, command.GetEntityType(), SixnetDataField.Create(propertyName)) as SixnetDataField;
 
-                SixnetDirectThrower.ThrowSixnetExceptionIf(updateField == null, $"Not found field:{propertyName}");
+                SixnetThrower.ThrowSixnetExceptionIf(updateField == null, $"Not found field:{propertyName}");
 
                 var fieldFormattedName = FormatAndWrapObjectName(updateField.GetFieldName(DatabaseType), SixnetDatabaseObjectType.Column);
                 var newValueExpression = await FormatUpdateValueFieldAsync(context, command, newValue).ConfigureAwait(false);
@@ -352,7 +352,7 @@ namespace Sixnet.Database.SqlServer
             var tablePetName = command.Queryable == null ? context.GetNewTablePetName() : context.GetDefaultTablePetName(command.Queryable);
             var entityType = dataCommandExecutionContext.Command.GetEntityType();
             var tableNames = await dataCommandExecutionContext.GetTableNamesAsync(command).ConfigureAwait(false);
-            SixnetDirectThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
+            SixnetThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
 
             // parameters
             var parameters = ConvertParameter(command.ScriptParameters) ?? new SixnetDataCommandParameters();

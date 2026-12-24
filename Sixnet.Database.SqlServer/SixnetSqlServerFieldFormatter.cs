@@ -170,7 +170,7 @@ namespace Sixnet.Database.SqlServer
             {
                 return $"REPLACE({formatedFieldName} COLLATE Latin1_General_CS_AS,'{tupeTwoParameter.Item1}' COLLATE Latin1_General_CS_AS, '{tupeTwoParameter.Item2}')";
             }
-            SixnetDirectThrower.ThrowAppException(true, $"Error field formatter: {formatedFieldName}");
+            SixnetThrower.ThrowAppExceptionIf(true, $"Error field formatter: {formatedFieldName}");
             return string.Empty;
         }
 
@@ -184,7 +184,7 @@ namespace Sixnet.Database.SqlServer
             {
                 return $"RIGHT(REPLICATE('{tupeParameter.Item2}', {tupeParameter.Item1}) + {formatedFieldName}, {tupeParameter.Item1})";
             }
-            SixnetDirectThrower.ThrowAppException(true, $"Error field formatter: {formatedFieldName}");
+            SixnetThrower.ThrowAppExceptionIf(true, $"Error field formatter: {formatedFieldName}");
             return string.Empty;
         }
 
@@ -194,7 +194,7 @@ namespace Sixnet.Database.SqlServer
             {
                 return $"LEFT({formatedFieldName} + REPLICATE('{tupeParameter.Item2}', {tupeParameter.Item1}), {tupeParameter.Item1})";
             }
-            SixnetDirectThrower.ThrowAppException(true, $"Error field formatter: {formatedFieldName}");
+            SixnetThrower.ThrowAppExceptionIf(true, $"Error field formatter: {formatedFieldName}");
             return string.Empty;
         }
 
